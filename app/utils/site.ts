@@ -2,7 +2,7 @@ export const SITE_URL = 'https://jaronpate.com';
 export const SITE_NAME = 'Jaron Pate';
 export const SITE_HANDLE = 'jaronpate';
 
-export const DEFAULT_TITLE = "Hey, I'm Jaron.";
+export const DEFAULT_TITLE = "Jaron Pate";
 // export const DEFAULT_DESCRIPTION = 'Developer. Reformed Rust enjoyer, Golang padawan.';
 export const DEFAULT_DESCRIPTION = 'I build software for a living, but also other things.';
 export const PERSON_DESCRIPTION =
