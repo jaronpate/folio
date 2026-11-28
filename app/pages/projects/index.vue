@@ -21,22 +21,22 @@ const { data: pages } = await useAsyncData('project-pages', async () => {
 const projectsUrl = `${SITE_URL}/projects`;
 const collectionId = `${projectsUrl}#collection`;
 const listId = `${projectsUrl}#list`;
-const projectsTitle = 'Projects';
-const projectsDescription =
+const pageTitle = 'Projects';
+const pageDescription =
     "Things I've made which you may find of some interest.";
 
 useSeoMeta({
-    title: projectsTitle,
-    ogTitle: projectsTitle,
-    description: projectsDescription,
-    ogDescription: projectsDescription,
+    title: pageTitle,
+    ogTitle: pageTitle,
+    description: pageDescription,
+    ogDescription: pageDescription,
     ogUrl: projectsUrl,
     ogType: 'website',
     ogImage: DEFAULT_IMAGE,
-    ogImageAlt: projectsTitle,
+    ogImageAlt: pageTitle,
     twitterCard: 'summary',
-    twitterTitle: projectsTitle,
-    twitterDescription: projectsDescription,
+    twitterTitle: pageTitle,
+    twitterDescription: pageDescription,
     twitterImage: DEFAULT_IMAGE,
 });
 
@@ -53,8 +53,8 @@ useHead({
                         '@type': 'CollectionPage',
                         '@id': collectionId,
                         url: projectsUrl,
-                        name: projectsTitle,
-                        description: projectsDescription,
+                        name: pageTitle,
+                        description: pageDescription,
                         inLanguage: 'en-US',
                         isPartOf: { '@id': websiteId },
                         author: {
@@ -97,7 +97,7 @@ useHead({
                             {
                                 '@type': 'ListItem',
                                 position: 2,
-                                name: projectsTitle,
+                                name: pageTitle,
                                 item: projectsUrl,
                             },
                         ],
@@ -112,8 +112,8 @@ useHead({
 <template>
     <NuxtLayout
         name="main"
-        :title="projectsTitle"
-        :description="projectsDescription"
+        :title="pageTitle"
+        :description="pageDescription"
     >
         <article>
             <ProjectList :pages="pages ?? []" />
