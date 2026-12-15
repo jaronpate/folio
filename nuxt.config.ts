@@ -69,8 +69,8 @@ export default defineNuxtConfig({
 
     modules: ['@nuxt/content', '@nuxtjs/color-mode'],
     colorMode: {
-        preference: 'dark',
-        fallback: 'dark',
+        preference: 'light',
+        fallback: 'light',
         classPrefix: '',
         classSuffix: '-mode',
         storageKey: 'color-mode',

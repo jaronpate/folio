@@ -181,65 +181,114 @@ useHead({
 </script>
 
 <template>
-    <NuxtLayout name="main"
-    title="Hey, I'm Jaron"
-    :description="DEFAULT_DESCRIPTION">
+    <NuxtLayout name="main" :home="true">
         <article>
             <p>
-                I left school and moved to Austin in 2022 to write code full time.
-                Four years later I couldn't be happier. It's one of the best and
-                most life changing decisions I've ever made. I've learned a lot since then
-                and am <em>still</em> looking for more challenges.
+                I left school and moved to Austin in 2022 to write code full
+                time. Four years later I couldn't be happier. It's one of the
+                best and most life changing decisions I've ever made. I've
+                learned a lot since then and am <em>still</em> looking for more
+                challenges.
             </p>
             <p>
-                These days I lead some greenfield projects at <a href="https://ed.link">Edlink</a>.
-                There are also several core systems I have built and maintain such as our billing system.
+                These days I lead some greenfield projects at
+                <a href="https://ed.link">Edlink</a>. There are also several
+                core systems I have built and maintain such as our billing
+                system.
             </p>
             <p>
                 In a time where code is cheap I pride myself in taste and
-                execution. The best sticking point (in my limited opinion so far)
-                is the way using your product <em>feels</em>. So I want
+                execution. The best sticking point (in my limited opinion so
+                far) is the way using your product <em>feels</em>. So I want
                 everything we make to simply <em>feel</em> the best to use.
             </p>
             <p>
                 If you want to connect
-                <a href="mailto:yo@jp.wtf">hit me up</a> — we'll grab a coffee or
-                beer if you're in Austin!
+                <a href="mailto:yo@jp.wtf">hit me up</a> — we'll grab a coffee
+                or beer if you're in Austin!
             </p>
 
-            <!-- <h3>Selected Work</h3>
-            <template v-for="work in selectedWorks" :key="work.title">
-                <p>
-                    <pre><a :href="work.link" target="_blank" rel="noopener">{{
-                        work.title
-                    }}</a>: {{ work.description }}</pre>
-                </p>
-                <div class="work-carousel">
-                    <Carousel :images="work.images" />
-                </div>
-            </template> -->
-
-            <h3>Things I've Made</h3>
-            <ul>
-                <li v-for="project in projects" :key="project.href">
-                    <p>
-                        <a :href="project.href">{{
-                            project.title
-                        }}</a>:
-                        {{ project.description }}
-                    </p>
-                </li>
-            </ul>
+            <h2>Things I've made</h2>
+            <div class="works">
+                <NuxtLink
+                    v-for="project in projects"
+                    :key="project.href"
+                    :to="project.href"
+                    :external="project.href.startsWith('http')"
+                    :target="
+                        project.href.startsWith('http') ? '_blank' : undefined
+                    "
+                    :rel="
+                        project.href.startsWith('http') ? 'noopener' : undefined
+                    "
+                    class="work"
+                >
+                    <span class="work__name">
+                        {{ project.title }}
+                        <span
+                            v-if="project.href.startsWith('http')"
+                            class="work__ext"
+                            aria-hidden="true"
+                            >↗</span
+                        >
+                    </span>
+                    <span class="work__line">{{ project.description }}</span>
+                </NuxtLink>
+            </div>
         </article>
     </NuxtLayout>
 </template>
 
 <style scoped>
-.work-carousel {
-    margin: 1.25rem 0 1.75rem;
+.works {
+    margin-top: 0.15rem;
 }
 
-.work-carousel :deep(.carousel) {
-    margin: 0;
+.work {
+    display: block;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--hairline);
+    color: inherit;
+    text-decoration: none;
+}
+
+.work:first-child {
+    border-top: none;
+}
+
+.work:hover {
+    text-decoration: none;
+}
+
+.work__name {
+    display: block;
+    color: var(--text);
+    font-weight: var(--heading-weight);
+    letter-spacing: -0.015em;
+    transition: color 0.15s ease;
+}
+
+.work:hover .work__name {
+    color: var(--accent);
+}
+
+.work__ext {
+    color: var(--muted);
+    font-size: 0.8em;
+    font-weight: 400;
+}
+
+.work__line {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work__name {
+        transition: none;
+    }
 }
 </style>

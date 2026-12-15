@@ -13,9 +13,9 @@ type PlacedWord = AlignedToken<ArticleToken> & {
 
 const HIGHLIGHT = 'spoken';
 const ROOT = '[data-spoken-root], .article-body';
-const TITLE = '.hero__title';
+const TITLE = '.page-title';
 const BLOCK =
-    'p, li, h1, h2, h3, h4, h5, h6, blockquote, figcaption, .hero__title';
+    'p, li, h1, h2, h3, h4, h5, h6, blockquote, figcaption, .page-title';
 const WAKE = 'spoken-wake';
 const SCROLL_TOP = 150;
 const SCROLL_BOTTOM = 32;

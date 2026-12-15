@@ -66,8 +66,8 @@ describe('resolveBgTheme', () => {
     });
 
     test('uses the saved theme when nothing is forced', () => {
-        expect(resolveBgTheme(null, 'ink')).toBe('ink');
-        expect(resolveBgTheme(undefined, 'slate')).toBe('slate');
+        expect(resolveBgTheme(null, 'navy')).toBe('navy');
+        expect(resolveBgTheme(undefined, 'midnight')).toBe('midnight');
     });
 
     test('ignores unknown ids', () => {
@@ -142,13 +142,13 @@ describe('bgThemeBootScript', () => {
 
     test('adds only the forced font class', () => {
         const { classes } = runBootScript({
-            forced: 'slate',
+            forced: 'midnight',
             forcedFont: 'plantin',
             saved: 'dusk',
             initialClasses: ['font-suisse', 'theme-dusk'],
         });
         expect(classes.has('font-plantin')).toBe(true);
-        expect(classes.has('theme-slate')).toBe(true);
+        expect(classes.has('theme-midnight')).toBe(true);
         for (const font of BODY_FONTS) {
             expect(classes.has(`font-${font.id}`)).toBe(font.id === 'plantin');
         }

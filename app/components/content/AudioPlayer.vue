@@ -95,7 +95,14 @@ function artworkType(src: string) {
 
 function mediaArtworkEntries(src: string) {
     const type = artworkType(src);
-    const sizes = ['96x96', '128x128', '192x192', '256x256', '384x384', '512x512'];
+    const sizes = [
+        '96x96',
+        '128x128',
+        '192x192',
+        '256x256',
+        '384x384',
+        '512x512',
+    ];
     return sizes.map((size) => ({
         src,
         sizes: size,
@@ -513,12 +520,9 @@ watch(
     { immediate: true },
 );
 
-watch(
-    [() => props.title, resolvedArtwork],
-    () => {
-        syncMediaSession();
-    },
-);
+watch([() => props.title, resolvedArtwork], () => {
+    syncMediaSession();
+});
 
 watch([current, duration, rate], () => {
     if (playing.value) syncMediaPosition();
@@ -831,9 +835,9 @@ onBeforeUnmount(() => {
     margin: 0;
     min-width: 0;
     font-family: var(--font);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 0.98rem;
+    font-style: normal;
+    font-weight: var(--heading-weight);
+    font-size: 0.95rem;
     line-height: 1.3;
     color: var(--muted);
 }
@@ -844,13 +848,13 @@ onBeforeUnmount(() => {
     gap: 0.35rem;
     margin-left: auto;
     flex: none;
-    padding: 0.35rem 0.6rem;
-    border: 0;
-    border-radius: var(--radius);
-    background: var(--accent);
-    color: #fff;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-plain);
+    font-size: 0.75rem;
     line-height: 1;
     white-space: nowrap;
     text-decoration: none;
@@ -858,8 +862,8 @@ onBeforeUnmount(() => {
 }
 
 .audio-player__download:hover {
-    background: var(--accent-soft);
-    color: #fff;
+    background: transparent;
+    color: var(--text);
     text-decoration: none;
 }
 
@@ -907,7 +911,7 @@ onBeforeUnmount(() => {
 
 .audio-player__play:hover {
     background: var(--accent);
-    color: #fff;
+    color: var(--mark-text);
 }
 
 .audio-player__mute {
@@ -959,8 +963,8 @@ onBeforeUnmount(() => {
     border-radius: var(--radius);
     background: transparent;
     color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-plain);
+    font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
     line-height: 1;
 }
@@ -1019,8 +1023,8 @@ onBeforeUnmount(() => {
 
 .audio-player__time {
     flex: none;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-plain);
+    font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
     line-height: 1;
     color: var(--muted);
@@ -1112,7 +1116,7 @@ onBeforeUnmount(() => {
 
 .audio-player__error {
     margin: 0.55rem 0 0;
-    font-style: italic;
+    font-style: normal;
     font-size: 0.85rem;
     color: var(--muted);
 }
@@ -1154,8 +1158,8 @@ onBeforeUnmount(() => {
 
 <style>
 ::highlight(spoken) {
-    background-color: var(--accent);
-    color: #fff;
+    background-color: var(--mark);
+    color: var(--mark-text);
 }
 
 .spoken-wake {
@@ -1163,7 +1167,7 @@ onBeforeUnmount(() => {
 }
 
 .spoken-word.is-spoken {
-    background-color: var(--accent);
-    color: #fff;
+    background-color: var(--mark);
+    color: var(--mark-text);
 }
 </style>

@@ -24,9 +24,10 @@ onMounted(() => {
 
 .margin-note {
     display: block;
-    margin: 0.4rem 0 1rem;
-    font-size: 0.85rem;
-    font-style: italic;
+    margin: 0.35rem 0 0.9rem;
+    font-family: var(--font-plain);
+    font-size: 0.8125rem;
+    font-style: normal;
     color: var(--muted);
     line-height: 1.45;
 }

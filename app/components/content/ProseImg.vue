@@ -60,27 +60,13 @@ const caption = computed(() => {
 }
 
 .article-figure figcaption {
-    position: relative;
     width: 0;
     min-width: 100%;
-    margin: 0 0 0 1rem;
-    padding: 0.5rem 0 0 2rem;
+    margin: 0.45rem 0 0;
     color: var(--muted);
-    font-size: 0.8rem;
-    font-style: italic;
-    line-height: 1.4;
-}
-
-.article-figure figcaption::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0.4rem;
-    width: 0.75rem;
-    height: 0.95rem;
-    border-left: 1px solid var(--muted);
-    border-bottom: 1px solid var(--muted);
-    border-bottom-left-radius: 0.5rem;
-    pointer-events: none;
+    font-family: var(--font-plain);
+    font-size: 0.8125rem;
+    font-style: normal;
+    line-height: 1.45;
 }
 </style>

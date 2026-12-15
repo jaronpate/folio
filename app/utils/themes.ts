@@ -5,10 +5,10 @@ export const BG_THEMES = [
     { id: 'paper', label: 'Paper' },
     { id: 'navy', label: 'Navy' },
     { id: 'midnight', label: 'Midnight' },
-    { id: 'indigo', label: 'Indigo' },
-    { id: 'slate', label: 'Slate' },
-    { id: 'ink', label: 'Ink' },
     // Disabled for now, I don't like them as much
+    // { id: 'indigo', label: 'Indigo' },
+    // { id: 'slate', label: 'Slate' },
+    // { id: 'ink', label: 'Ink' },
     // { id: 'storm', label: 'Storm' },
     // { id: 'pine', label: 'Pine' },
     // { id: 'wine', label: 'Wine' },
@@ -17,7 +17,7 @@ export const BG_THEMES = [
 
 export type BgThemeId = (typeof BG_THEMES)[number]['id'];
 
-export const DEFAULT_BG_THEME: BgThemeId = 'dusk';
+export const DEFAULT_BG_THEME: BgThemeId = 'paper';
 export const BG_THEME_STORAGE_KEY = 'bg-theme';
 /** Set on `<html>` when a page forces a theme, so the boot script can paint it. */
 export const FORCED_THEME_ATTR = 'data-forced-theme';
@@ -36,9 +36,6 @@ export function colorModeForTheme(theme: BgThemeId): 'light' | 'dark' {
         case 'dusk':
         case 'navy':
         case 'midnight':
-        case 'indigo':
-        case 'slate':
-        case 'ink':
             return 'dark';
         default: {
             const unhandled: never = theme;

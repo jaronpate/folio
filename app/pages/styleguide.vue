@@ -147,9 +147,9 @@ onMounted(() => {
     >
         <article>
             <p>
-                This is the kitchen sink. Change the theme up top and the colors
-                below update with it. The fonts on this page keep their own face
-                so you can actually compare them.
+                This is the kitchen sink. The colors below follow the theme. The
+                fonts on this page keep their own face so you can actually
+                compare them.
             </p>
 
             <ul class="guide-toc">
@@ -182,8 +182,8 @@ onMounted(() => {
 
             <h3>Themes</h3>
             <p>
-                Click a card to switch the whole site. Same thing as the
-                dropdown. Current one has the outline.
+                Click a card to switch the whole site. The current one has the
+                outline.
             </p>
 
             <div class="theme-grid">
@@ -221,15 +221,12 @@ onMounted(() => {
 
             <h2 id="type">Type</h2>
             <p>
-                Three jobs: Suisse Intl for reading and UI, Space Mono for
-                code.
+                Three jobs: Suisse Intl for reading and UI, Space Mono for code.
             </p>
             <p class="role-plain">
                 Suisse Intl for nav, dates, captions, and this line.
             </p>
-            <p class="role-mono">
-                Space Mono for the wordmark, footer, and code.
-            </p>
+            <p class="role-mono">Space Mono for code.</p>
 
             <h3>Fonts</h3>
             <div class="font-list">
@@ -266,9 +263,8 @@ onMounted(() => {
             <p>
                 Regular writing. You can <em>italicize</em>,
                 <strong>bold</strong>, or
-                <a href="https://jaron.sh">link out</a>. Second and third level
-                headings look the same on purpose. Italic, muted, not trying to
-                be a poster.
+                <a href="https://jaron.sh">link out</a>. Headings stay the same
+                size as the text. They just sit a little heavier.
             </p>
 
             <h3>Still just a heading</h3>
@@ -278,7 +274,7 @@ onMounted(() => {
             <p>Bullets, if you need them:</p>
             <ul>
                 <li>Suisse Intl for reading</li>
-                <li>Space Mono for the wordmark, footer, and code</li>
+                <li>Space Mono for code</li>
                 <li>Redaction only if you ask for it</li>
             </ul>
             <p>Numbers, if order matters:</p>
@@ -395,10 +391,10 @@ onMounted(() => {
                 <code>audioVtt</code> for a WebVTT file or a transcript JSON
                 that highlights the article as it plays.
                 <code>audioDuration</code> (seconds) shows the timeline length
-                without fetching the file. Optional
-                <code>logo</code> (square) and <code>banner</code> (wide) set
-                the share-card image and the artwork on the lock-screen media
-                player. <code>bannerAlign</code> crops that header image:
+                without fetching the file. Optional <code>logo</code> (square)
+                and <code>banner</code> (wide) set the share-card image and the
+                artwork on the lock-screen media player.
+                <code>bannerAlign</code> crops that header image:
                 <code>top</code>, <code>center</code>, or <code>bottom</code>.
                 It defaults to center. The same player can go anywhere else on
                 the site.

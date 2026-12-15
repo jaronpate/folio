@@ -100,41 +100,57 @@ function onLeave() {
 <style scoped>
 .project {
     display: block;
-    margin: 0 0 1.15rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--hairline);
     text-decoration: none;
     color: inherit;
+}
+
+.project:first-child {
+    border-top: none;
 }
 
 .project:hover {
     text-decoration: none;
 }
 
-.project:hover .project__title {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
 .project__title {
     display: block;
     color: var(--text);
-    font-size: 1.15rem;
-    line-height: 1.3;
+    font-size: 1rem;
+    font-weight: var(--heading-weight);
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    transition: color 0.15s ease;
+}
+
+.project:hover .project__title {
+    color: var(--accent);
 }
 
 .project__ext {
     font-size: 0.75em;
+    font-weight: 400;
     color: var(--muted);
 }
 
 .project__desc {
     display: block;
-    margin: 0.35rem 0 0;
+    margin: 0.2rem 0 0;
     color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
 }
 
 .empty-state {
+    margin: 0;
     color: var(--muted);
-    font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project__title {
+        transition: none;
+    }
 }
 
 .project-preview {
@@ -153,11 +169,9 @@ function onLeave() {
     max-width: min(25rem, 80vw);
     max-height: min(20rem, 50vh);
     object-fit: cover;
-    border: 1px solid color-mix(in srgb, var(--text) 40%, transparent);
+    border: 1px solid var(--hairline);
     border-radius: var(--radius);
-    box-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.28),
-        0 18px 40px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 16px 40px rgba(28, 25, 23, 0.16);
 }
 
 @media (hover: none) {
