@@ -1,6 +1,7 @@
 import {
     BG_THEMES,
     BG_THEME_STORAGE_KEY,
+    COLOR_MODE_STORAGE_KEY,
     DEFAULT_BG_THEME,
     colorModeForTheme,
     isBgThemeId,
@@ -25,15 +26,19 @@ if (import.meta.hot) {
 
 export function useBgTheme() {
     const id = useState<BgThemeId>('bg-theme', () => DEFAULT_BG_THEME);
-    const preference = useState<BgThemeId>(
+    /** Explicit picker choice only; null means fall through to color-mode. */
+    const preference = useState<BgThemeId | null>(
         'bg-theme-preference',
-        () => DEFAULT_BG_THEME,
+        () => null,
     );
     const forced = useState<BgThemeId | null>('bg-theme-forced', () => null);
     const preferenceReady = useState('bg-theme-preference-ready', () => false);
     const colorMode = useColorMode() as WritableColorMode;
 
-    const applyDom = (next: BgThemeId, lock: boolean) => {
+    const applyDom = (
+        next: BgThemeId,
+        options: { lock: boolean; ownsColorMode: boolean },
+    ) => {
         if (!import.meta.client) return;
         const root = document.documentElement;
         for (const theme of BG_THEMES) {
@@ -42,27 +47,36 @@ export function useBgTheme() {
         root.classList.add(`theme-${next}`);
 
         const mode = colorModeForTheme(next);
-        if (lock) {
+        if (options.lock) {
             // Show the page theme without writing the visitor's saved mode.
             colorMode.forced = true;
             colorMode.value = mode;
             return;
         }
         colorMode.forced = false;
-        colorMode.preference = mode;
+        if (options.ownsColorMode) {
+            // Explicit theme override owns light/dark.
+            colorMode.preference = mode;
+        }
         colorMode.value = mode;
     };
 
     const publish = () => {
         // Wait to read localStorage before falling back, or the boot script's
-        // saved theme gets replaced by the default for a frame.
+        // theme gets replaced by the default for a frame.
         if (!forced.value && !preferenceReady.value) return;
+        const saved = preferenceReady.value ? preference.value : null;
         const active = resolveBgTheme(
             forced.value,
-            preferenceReady.value ? preference.value : null,
+            saved,
+            colorMode.preference,
         );
         id.value = active;
-        applyDom(active, forced.value !== null);
+        applyDom(active, {
+            lock: forced.value !== null,
+            // Saved/clicked theme owns color-mode; color-mode-derived does not.
+            ownsColorMode: forced.value === null && isBgThemeId(saved),
+        });
     };
 
     const setTheme = (next: BgThemeId) => {
@@ -82,7 +96,17 @@ export function useBgTheme() {
 
     onMounted(() => {
         const saved = localStorage.getItem(BG_THEME_STORAGE_KEY);
-        if (isBgThemeId(saved)) preference.value = saved;
+        preference.value = isBgThemeId(saved) ? saved : null;
+        // If Nuxt has not hydrated preference yet, fall back to storage.
+        if (
+            colorMode.preference !== 'light' &&
+            colorMode.preference !== 'dark'
+        ) {
+            const storedMode = localStorage.getItem(COLOR_MODE_STORAGE_KEY);
+            if (storedMode === 'light' || storedMode === 'dark') {
+                colorMode.preference = storedMode;
+            }
+        }
         preferenceReady.value = true;
         publish();
     });
