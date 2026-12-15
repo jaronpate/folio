@@ -22,7 +22,7 @@
     /* Default cut. Change these; a forced face can override them below. */
     --body-weight: 300;
     --heading-weight: 400;
-    --quote-weight: 200;
+    --quote-weight: 300;
     --measure: 40rem;
     --note-width: 12.5rem;
     --note-gap: 2.25rem;
@@ -574,5 +574,14 @@ html.dark-mode .shiki span {
 @media (max-width: 640px) {
     body {
         font-size: 17px;
+    }
+
+    article blockquote {
+        padding: 0.1rem 0 0.1rem 0.9rem;
+        border-left: 2px solid color-mix(in srgb, var(--muted) 45%, transparent);
+    }
+
+    article blockquote::before {
+        content: none;
     }
 }
