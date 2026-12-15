@@ -4,10 +4,7 @@ const props = defineProps<{
 }>();
 
 const isBleed = computed(
-    () =>
-        props.bleed === true ||
-        props.bleed === '' ||
-        props.bleed === 'true',
+    () => props.bleed === true || props.bleed === '' || props.bleed === 'true',
 );
 </script>
 
@@ -19,19 +16,19 @@ const isBleed = computed(
 
 <style scoped>
 .notice {
-    background: var(--navy);
-    color: #f6f7f9;
-    padding: 1rem 1.15rem;
+    background: var(--bg-secondary);
+    color: var(--text);
+    padding: 0.95rem 1.05rem;
     margin: 1.5rem 0;
     border-radius: var(--radius);
 }
 
 .notice :deep(a) {
-    color: var(--accent-soft);
+    color: var(--accent);
 }
 
 .notice :deep(a:hover) {
-    color: #fff;
+    color: var(--text);
 }
 
 .notice :deep(p:last-child) {

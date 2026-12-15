@@ -66,11 +66,7 @@ const projectDescription = page.value
     ? page.value.description
     : `Projects from ${folderName.value}`;
 const liveHref = computed(() => page.value?.href ?? '');
-const ogImage = projectOgImage(
-    page.value?.image,
-    SITE_URL,
-    DEFAULT_IMAGE,
-);
+const ogImage = projectOgImage(page.value?.image, SITE_URL, DEFAULT_IMAGE);
 
 useSeoMeta({
     title: projectTitle,
@@ -177,15 +173,9 @@ useHead({
     >
         <article v-if="page">
             <div class="article-body">
-                <p v-if="page.description">
-                    <strong>{{ page.description }}</strong>
-                </p>
                 <ContentRenderer :value="page" />
                 <p v-if="liveHref">
-                    <a
-                        :href="liveHref"
-                        target="_blank"
-                        rel="noopener"
+                    <a :href="liveHref" target="_blank" rel="noopener"
                         >See it live ↗</a
                     >
                 </p>

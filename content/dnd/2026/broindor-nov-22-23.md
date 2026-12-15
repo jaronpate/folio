@@ -7,7 +7,7 @@ audioDuration: 2361
 audioVtt: /dnd/2026/broindor/nov-22-23/transcript.json
 logo: /dnd/broindor/logo.jpg
 banner: /dnd/2026/broindor/nov-22-23/banner.jpg
-theme: slate
+theme: dusk
 font: plantin
 ---
 

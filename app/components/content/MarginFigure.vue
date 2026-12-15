@@ -11,9 +11,7 @@ const props = defineProps<{
     maxHeight?: string | number;
 }>();
 
-const label = computed(
-    () => props.alt?.trim() || props.caption?.trim() || '',
-);
+const label = computed(() => props.alt?.trim() || props.caption?.trim() || '');
 
 function cssLength(value: string | number | undefined) {
     if (value == null) return undefined;
@@ -99,9 +97,10 @@ function onLoad() {
     display: block;
     width: 0;
     min-width: 100%;
-    margin-top: 0.45rem;
-    font-size: 0.85rem;
-    font-style: italic;
+    margin-top: 0.4rem;
+    font-family: var(--font-plain);
+    font-size: 0.8125rem;
+    font-style: normal;
     color: var(--muted);
     line-height: 1.45;
 }

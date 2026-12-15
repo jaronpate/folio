@@ -68,7 +68,6 @@ function onFocusOut(event: FocusEvent) {
             @mouseenter="onEnter(page.path)"
         >
             <span class="listing__title">{{ page.title }}</span>
-            <span class="listing__rule" aria-hidden="true"></span>
             <time :datetime="contentDateAttr(page.date)">{{
                 formatContentDate(page.date)
             }}</time>
@@ -81,55 +80,61 @@ function onFocusOut(event: FocusEvent) {
 .listing {
     display: flex;
     align-items: baseline;
-    gap: 0.75rem;
-    margin: 0 0 0.65rem;
+    gap: 1.25rem;
+    padding: 0.72rem 0;
+    border-top: 1px solid var(--hairline);
     text-decoration: none;
     color: inherit;
+}
+
+.listing:first-child {
+    border-top: none;
 }
 
 .listing:hover {
     text-decoration: none;
 }
 
-.listing:hover .listing__title {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
 .listing__title {
-    flex-shrink: 0;
+    min-width: 0;
     color: var(--text);
+    transition: color 0.15s ease;
 }
 
-.listing__rule {
-    flex: 1 1 auto;
-    min-width: 1.25rem;
-    border-bottom: 1px solid var(--hairline);
-    transform: translateY(-0.35em);
+.listing:hover .listing__title {
+    color: var(--accent);
 }
 
 .listing time {
     flex-shrink: 0;
+    margin-left: auto;
     font-family: var(--font-plain);
-    font-size: 0.75rem;
-    font-style: italic;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
     color: var(--muted);
     white-space: nowrap;
 }
 
 .empty-state {
+    margin: 0;
     color: var(--muted);
-    font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .listing__title {
+        transition: none;
+    }
 }
 
 @media (max-width: 640px) {
     .listing {
+        align-items: flex-start;
         flex-direction: column;
-        gap: 0.15rem;
+        gap: 0.2rem;
     }
 
-    .listing__rule {
-        display: none;
+    .listing time {
+        margin-left: 0;
     }
 }
 </style>
