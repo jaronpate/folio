@@ -17,7 +17,7 @@ export const BG_THEMES = [
 
 export type BgThemeId = (typeof BG_THEMES)[number]['id'];
 
-export const DEFAULT_BG_THEME: BgThemeId = 'paper';
+export const DEFAULT_BG_THEME: BgThemeId = 'dusk';
 export const BG_THEME_STORAGE_KEY = 'bg-theme';
 /** Set on `<html>` when a page forces a theme, so the boot script can paint it. */
 export const FORCED_THEME_ATTR = 'data-forced-theme';
